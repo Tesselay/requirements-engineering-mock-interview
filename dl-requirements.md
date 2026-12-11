@@ -170,7 +170,7 @@ IT department maintains the platform after launch.
 
 ### Use Case Diagram
 
-<img width="1069" height="802" alt="image" src="https://github.com/user-attachments/assets/bb60b407-e75e-49c4-8ebd-b71d3863ea4a" />
+<img width="1069" height="802" alt="image" src="https://github.com/user-attachments/assets/46ab695c-d5cb-4901-a7b7-aa0c802299df" />
 
 ### Component Diagram
 
