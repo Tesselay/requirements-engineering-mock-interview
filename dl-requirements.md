@@ -1,14 +1,18 @@
 # Requirements Engineering - Interview for Repair Platform
+## Info
+Project Name: RepairDesk
 
-## Current
+A WebApp to book repairs of parts, integrated with the existing PartStudio platform.
 
-1. Customer writes email or calls service hotline
-2. Someone writes details into a spreadsheet
-3. Customer ships part
-4. Optional: Customer calls to query status
-5. Parts are sent back
+### Stakeholder
+- Steve (PO)
+- Workshop Lead
+- Technicians
+- Customer: Maintenance Engineer
 
-## Data
+Steve reachable by E-Mail, will reply in a day. Otherwise Workshop Lead will reply.
+
+### Company Data
 
 - Customers are mostly Maintenance Engineers
 - Customers are from EU, mostly Germany, Austria, Netherlands & Poland
@@ -17,29 +21,23 @@
 - Roughly 20 Repairs / Day, less if less technicians are available
 - Technician and Workshop Lead do repairs
 
-### Stakeholder
+### Current Workflow
 
-- Steve (PO)
-- Workshop Lead
-- Technicians
-- Customer: Maintenance Engineer
+1. Customer writes email or calls service hotline
+2. Someone writes details into a spreadsheet
+3. Customer ships part
+4. Optional: Customer calls to query status
+5. Parts are sent back
 
-Steve reachable by E-Mail, will reply in a day. Otherwise Workshop Lead will reply.
-
-## Goal
-
-Project Name: RepairDesk
-
-A WebApp to book repairs of parts, integrated with the existing PartStudio platform.
-
-### First Version
+## Target
+### Target Prototype
 
 1. Customer logs in with PartStudio account
 2. Customer books Refurbishment from a selection of options
 3. Customer gets a confirmation email with link
 4. Customer gets an SMS when part is shipped back
 
-### Full Version
+### Full Target
 
 1. Customer logs in
 2. Customer books Refurbishment from a selection of options
@@ -53,13 +51,21 @@ A WebApp to book repairs of parts, integrated with the existing PartStudio platf
 5ab. If extra repair is accepted, do repair and add cost
 7. Customer gets an SMS when part is shipped back
 
-#### Booking Options
+### Examples
+
+<img width="780" height="383" alt="image" src="https://github.com/user-attachments/assets/030bc158-ab77-4b6b-a207-5012ed93e2da" />
+
+- Example A in its own color without rating
+- Example B without account creation - login via PartStudio only
+- Example C for workshop
+
+### Booking Options
 - Inspection: 149€
 - Standard Refurbishment: 490€
 - Express (48h) Refurbishment: 890€
 - Other: Basically Inspection
 
-#### Data Input Options
+### Data Input Options
 - Part Number
 - Problem Description
 - Optional: Photos (nice-to-have)
@@ -67,13 +73,31 @@ A WebApp to book repairs of parts, integrated with the existing PartStudio platf
 - Mobile number
 - Booking Day
 
-#### Status Options
+### Status Options
 - Received
 - In Inspection
 - In Repair
 - Waiting for Spare Parts
 - Shipped Back
 
+### Acceptance Criteria
+Half as many calls in peak maintenance season.
+The *Workshop Lead* can book test parts on their phone and the process concludes all the way to the parts being shipped without a single phone call.
+
+### Maintenance
+IT department maintains the platform after launch.
+
+### Questions
+- What to do when a customer does not reply for additional repairs? Wait, and if so, for how long?
+- PartStudio reachable from RepairDesk as well?
+- Does "Keep it small" mean a small scope of functionality and simplicity or does it mean the compute requirements should stay low?
+- Will the technicians wear gloves when typing in extra work after inspection?
+- Does every technician have their own tablet or a single one for the whole floor?
+- How big is the tablet?
+- Should the website be publicly accessible or only by users authenticated with PartStudio?
+- Should the booking page have no login button at all or is it about account creation specifically?
+
+## Tasks
 ### Requirements
 
 - (F) The *Workshop Lead* must be able to set a daily workload.
@@ -136,29 +160,7 @@ A WebApp to book repairs of parts, integrated with the existing PartStudio platf
 - (C) A tracking link from the Courier should be provided to the customer.
 - (F) If the repair cost for additional damage exceeds 300€, the customer must get a confirmation SMS that returns their choice.
 
+### Use Case Diagram
 
-### Acceptance Criteria
-Half as many calls in peak maintenance season.
-The *Workshop Lead* can book test parts on their phone and the process concludes all the way to the parts being shipped without a single phone call.
+<img width="1069" height="802" alt="image" src="https://github.com/user-attachments/assets/bb60b407-e75e-49c4-8ebd-b71d3863ea4a" />
 
-### Maintenance
-IT department maintains the platform after launch.
-
-### Examples
-
-<img width="780" height="383" alt="image" src="https://github.com/user-attachments/assets/030bc158-ab77-4b6b-a207-5012ed93e2da" />
-
-- Example A in its own color without rating
-- Example B without account creation - login via PartStudio only
-- Example C for workshop
-
-### Questions
-- What to do when a customer does not reply for additional repairs? Wait, and if so, for how long?
-- PartStudio reachable from RepairDesk as well?
-- Does "Keep it small" mean a small scope of functionality and simplicity or does it mean the compute requirements should stay low?
-- Will the technicians wear gloves when typing in extra work after inspection?
-- Does every technician have their own tablet or a single one for the whole floor?
-- How big is the tablet?
-- Should the website be publicly accessible or only by users authenticated with PartStudio?
-- Should the booking page have no login button at all or is it about account creation specifically?
-- 
