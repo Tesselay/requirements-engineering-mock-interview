@@ -48,8 +48,10 @@ A WebApp to book repairs of parts, integrated with the existing PartStudio platf
 4a. Link shows status
 4b. Link allows canceling
 5. Item is inspected
-5a. If additional damage is found, customer can confirm additional repair
-6. Customer gets an SMS when part is shipped back
+5a. If additional damage is found, customer can confirm additional repair if above 300€
+5aa. If extra repair is declined, only do what is booked
+5ab. If extra repair is accepted, do repair and add cost
+7. Customer gets an SMS when part is shipped back
 
 #### Booking Options
 - Inspection: 149€
@@ -74,67 +76,70 @@ A WebApp to book repairs of parts, integrated with the existing PartStudio platf
 
 ### Requirements
 
-- Technician's set Status
-- Workshop Lead sets daily workload
-- Workshop Lead can block days (e.g. for holidays or inventory days
-- Workshop Lead can adjust prices at least twice a year
-- Workshop Lead can view a weekly overview of bookings (nice-to-have)
-- When workload is filled, no further bookings possible
-- Booking days only Monday to Friday
-- Canceling free up to 48 hours before planned day
-- Canceling with fee after that and only via call
-- Technicians can inspect daily workload list in the morning
-- Technicians can change status with tap of a button while having gloves on
-- UI is still readable with a dirty screen
-- Authentication with PartStudio account - no 2 accounts
-- If additional damage and repair cost over 300€, customer gets a confirmation SMS
-- UI needs to match PartStudio
-- No Rating System
-- No Customer Review
-- No Chat
-- No Account Creation, integrate with PartStudio account
-- If extra repair is declined, only do what is booked
-- Bookings mostly via phone
-- Booking should be faster than calling
-- Pay by invoice via in-house ERP
-- Pay by card (nice-to-have, later)
-- Order number is on invoice
-- German and English supported
-- French supported (nice-to-have)
-- Names & Phone number stored securely
-- Data needs to stay in EU
-- Reachable from PartStudio with a button in their menu
-- Domain under aidivn.de (provided by IT department)
-- Spare Parts are ordered via the old inventory system
-- "Keep it small"
-- Photos on website never show customer logo (provided by Steve)
-- Workshop lead requires a short guide for price adjustment
+- (F) The *Workshop Lead* must be able to set a daily workload.
+- (F) The *Workshop Lead* must be able to block days from booking.
+- (F) The *Workshop Lead* must be able to adjust prices.
+- (Q) Prices must be adjustable at least twice a year.
+- (F) When a day's workload is filled, the system must not offer this day for booking.
+- (C) Only Monday to Friday should be bookable.
+- (F) The booking system must display an Inspection option for 149€.
+- (F) The booking system must display a Standard Refurbishment option for 490€.
+- (F) The booking system must display a Express Refurbishment option for 890€.
+- (F) The booking system must display a Other option that will book an Inspection.
+- (F) The user must be able to input customer data during booking.
+- (F) The customer data input must include: part number, problem description, return address, mobile number and booking day.
+- (F) During booking the system should show a calendar view with visual hints on booking capability.
+- (F) The customer must get a confirmation email with status display and cancel function.
+- (F) When the part is shipped back, the customer must get a information SMS.
+- (F/Q) For up to 48 hours before a planned workload, the customer must be able to cancel a workload.
+- (C) Canceling a workload up to 48 hours before must be free.
+- (F) *Technician's*/The *Workshop Lead* must be able to cancel workloads without time restriction.
+- (F) *Technician's*/The *Workshop Lead* must be able to add a fee for cancellation.
+- (F) *Technician's* must be able to inspect a daily workload list.
+- (Q) The daily workload list must be inspectable by morning.
+- (F/Q) *Technician's* must be able to change the status of a repair with a single button.
+- (F) The status screen must support the following options: Received, In Inspection, In Repair, Waiting for Spare Parts, Shipped Back
+- (F/Q) The status change buttons must be at least 200px wide and 100px high and have a font size of at least 32px. (With Gloves on)
+- (Q) The UI must have a contrast above 1. (readable on dirty screens)
+- (C) The system must use accounts from PartStudio.
+- (C) The system must not allow its own account management.
+- (C) The customer-side booking page should not have an account creation button.
+- (F) *Technician's* must be able to add issues to a customer workload.
+- (Q) The Colors of the UI need to match PartStudio.
+- (C) The system must not have a rating system.
+- (C) The system must not read in or display customer reviews.
+- (C) The system must have no chat.
+- (F) The booking process must support mobile devices.
+- (Q) The booking process should be faster than calling.
+- (F) The system must support invoices for payment.
+- (C) Invoices must be generated by the in-house ERP.
+- (F) The order number must be on the invoice.
+- (Q) The system must available in German and English.
+- (C) Customer data is stored securely.
+- (C) Data stays in the EU.
+- (F) Reachable from PartStudio with a button in their menu.
+- (C) The domain must be part of the aidivn.de domain. (Provided by IT Department)
+- (C) Spare parts must be ordered with the old inventory system.
+- (Q) The application should be simple to understand. ("Keep it small")
+- (C) Photos on website never show customer logo. (Photos are provided by Steve)
+- (F) The system should display a short guide on price adjustment for the *Workshop Lead*
+- (Q) The system must handle 3000 booking processes per year.
+- (Q) The system must handle a booking spike in the first quarter of the year.
+- (C) The first release must include: Booking, Login, Full Days Blocked, Confirmation, Status, Shipped Back SMS, Daily Workload List, Lead Settings
+- (C) The first release must be ready by February 2027
 
-### Deadline
-First product is ready be February 2027, including:
-- Booking with Login
-- Full days blocked
-- Confirmation
-- Status
-- Shipped back SMS
-- List for technicians
-- Settings for workshop lead
+#### Nice-to-have
+- The *Workshop Lead* must have a weekly overview of bookings
+- (F) The system must support card for payment.
+- (Q) The system must available in French.
+- (F) A customer must be able to optionally add damage photos during booking.
+- (C) A tracking link from the Courier should be provided to the customer.
+- (F) If the repair cost for additional damage exceeds 300€, the customer must get a confirmation SMS that returns their choice.
 
-Important but can come after:
-- Extra Work Approval
-
-Nice to have:
-- Inspection Photos
-- Card pay
-- French
-- Weekly Overview
-- Tracking Link from courier
 
 ### Acceptance Criteria
 Half as many calls in peak maintenance season.
-
-### Feature Test
-Successful when workshop lead can book test parts on their phone and the process concludes all the way to the part being shipped back without a single phone call.
+The *Workshop Lead* can book test parts on their phone and the process concludes all the way to the parts being shipped without a single phone call.
 
 ### Maintenance
 IT department maintains the platform after launch.
@@ -155,3 +160,5 @@ IT department maintains the platform after launch.
 - Does every technician have their own tablet or a single one for the whole floor?
 - How big is the tablet?
 - Should the website be publicly accessible or only by users authenticated with PartStudio?
+- Should the booking page have no login button at all or is it about account creation specifically?
+- 
