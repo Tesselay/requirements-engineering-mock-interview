@@ -164,3 +164,6 @@ IT department maintains the platform after launch.
 
 <img width="1069" height="802" alt="image" src="https://github.com/user-attachments/assets/bb60b407-e75e-49c4-8ebd-b71d3863ea4a" />
 
+### Component Diagram
+
+<img width="1045" height="616" alt="image" src="https://github.com/user-attachments/assets/99c3bad9-a98d-4ab3-87de-00eba147edd1" />
